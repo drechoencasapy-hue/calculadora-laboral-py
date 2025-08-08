@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Laboral Definitiva PY</title>
+    <meta name="theme-color" content="#005a9c"/>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculator-container">
+        <header>
+            <h1>Calculadora Laboral Definitiva PY</h1>
+            <p>Conforme al Código del Trabajo y normativas vigentes.</p>
+        </header>
+        <main>
+            <form id="liquidacion-form">
+                <div class="form-group">
+                    <label for="salario">Salario Mensual (Gs.) <span class="info-icon" title="Base para todos los cálculos.">ⓘ</span></label>
+                    <input type="number" id="salario" placeholder="Ej: 3500000" required>
+                </div>
+                <div class="form-group">
+                    <label for="fechaIngreso">Fecha de Ingreso <span class="info-icon" title="Art. 91, 94, 218 C.T. - Determina la antigüedad para indemnización, estabilidad y vacaciones.">ⓘ</span></label>
+                    <input type="date" id="fechaIngreso" required>
+                </div>
+                <div class="form-group">
+                    <label for="fechaSalida">Fecha de Salida <span class="info-icon" title="Art. 91, 94, 218 C.T. - Determina la antigüedad para indemnización, estabilidad y vacaciones.">ⓘ</span></label>
+                    <input type="date" id="fechaSalida" required>
+                </div>
+                <div id="estabilidad-aviso" class="info-item stability-warning" style="display: none;"></div>
+                <div class="form-group">
+                    <label for="motivo">Motivo de la Salida <span class="info-icon" title="Art. 81, 84, 86 C.T. - Define los derechos del trabajador según la causa de terminación.">ⓘ</span></label>
+                    <select id="motivo" required><option value="">-- Seleccione una opción --</option><option value="despido_injustificado">Despido sin Justa Causa</option><option value="retiro_justificado">Retiro con Justa Causa</option><option value="renuncia">Renuncia Voluntaria</option><option value="despido_justificado">Despido con Justa Causa</option></select>
+                </div>
+                <div class="form-group" id="preaviso-empleado-group" style="display: none;">
+                    <label for="empleadoDioPreaviso">¿El empleado dio preaviso? <span class="info-icon" title="Art. 87 y 93 C.T. - La omisión del preaviso por parte del trabajador genera una multa.">ⓘ</span></label>
+                    <select id="empleadoDioPreaviso"><option value="si">Sí</option><option value="no">No (corresponde descuento)</option></select>
+                </div>
+                <div class="form-group">
+                    <label for="preavisoOtorgado">¿El empleador cumplió con el preaviso? <span class="info-icon" title="Art. 87 y 88 C.T. - Si el empleador no preavisa, debe pagarlo en dinero.">ⓘ</span></label>
+                    <select id="preavisoOtorgado" required><option value="no">No (se paga en dinero)</option><option value="si">Sí (se cumplió en tiempo)</option></select>
+                </div>
+                <div class="form-group">
+                    <label for="aportaIPS">¿El empleado aporta a IPS? <span class="info-icon" title="Ley 98/92 - El aporte del 9% se descuenta de los conceptos remunerativos.">ⓘ</span></label>
+                    <select id="aportaIPS" required><option value="si">Sí</option><option value="no">No</option></select>
+                </div>
+                <button type="button" id="calcularBtn">Calcular Liquidación</button>
+            </form>
+            <div id="resultado-wrapper">
+                <div id="resultado-container"><p style="text-align: center; color: #555;">Los resultados detallados aparecerán aquí.</p></div>
+                <div class="action-buttons" style="display: none;"><button id="imprimirBtn">🖨️ Imprimir</button><button id="pdfBtn">📄 Descargar PDF</button><button id="wordBtn">📋 Descargar Word</button></div>
+            </div>
+        </main>
+        <footer><p>Una herramienta de apoyo creada por derechoencasaparaguay@gmail.com</p></footer>
+    </div>
+    <script src="jspdf.umd.min.js"></script><script src="html2canvas.min.js"></script><script src="docx.js"></script><script src="script.js"></script>
+</body>
+</html>
